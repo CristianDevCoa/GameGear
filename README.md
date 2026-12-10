@@ -29,3 +29,5 @@ dotnet run --project GameGear.Web
 
 - **Administrador**: gestiona productos.
 - **Cliente**: compra, califica productos y gestiona su perfil.
+
+Actualización para ejecutar las pruebas automatizadas de GameGear.

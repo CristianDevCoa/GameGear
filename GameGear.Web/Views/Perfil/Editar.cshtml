@@ -1,0 +1,77 @@
+@model PerfilFormulario
+@{
+    ViewData["Title"] = "Editar datos";
+    ViewData["Menu"] = "Perfil";
+
+    string fechaMaxima = DateTime.Today.AddYears(-18).ToString("yyyy-MM-dd");
+    string fechaMinima = DateTime.Today.AddYears(-120).ToString("yyyy-MM-dd");
+}
+
+<div class="perfil-layout">
+    <aside><partial name="_MenuPerfil" /></aside>
+
+    <section class="perfil-contenido">
+        <h2>Editar datos personales</h2>
+
+        @if (ViewBag.Mensaje != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Mensaje</div>
+        }
+
+        <form method="post" asp-action="Editar" class="perfil-tarjeta">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nombre *</label>
+                    <input asp-for="Nombre" class="form-control" maxlength="100" minlength="2" required
+                           pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ '.\-]*" title="Solo letras, sin números ni símbolos" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Apellidos</label>
+                    <input asp-for="Apellidos" class="form-control" maxlength="100"
+                           pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ '.\-]*" title="Solo letras, sin números ni símbolos" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo electrónico *</label>
+                <input asp-for="Email" type="email" class="form-control" maxlength="150" required />
+                <small class="text-muted">Es el correo con el que inicias sesión.</small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">DNI</label>
+                    <input asp-for="Dni" class="form-control" maxlength="8" inputmode="numeric" pattern="\d{8}"
+                           title="8 dígitos" placeholder="12345678" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Teléfono celular</label>
+                    <input asp-for="Telefono" type="tel" class="form-control" maxlength="9" inputmode="numeric" pattern="9\d{8}"
+                           title="9 dígitos, empieza con 9" placeholder="987654321" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Fecha de nacimiento</label>
+                <input asp-for="FechaNacimiento" type="date" class="form-control" style="max-width:220px" min="@fechaMinima" max="@fechaMaxima" />
+                <small class="text-muted">Debes ser mayor de 18 años.</small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 mb-3">
+                    <label class="form-label">Dirección</label>
+                    <input asp-for="Direccion" class="form-control" maxlength="200" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Ciudad</label>
+                    <input asp-for="Ciudad" class="form-control" maxlength="100" />
+                </div>
+            </div>
+
+            <p class="text-muted small">Los campos con * son obligatorios.</p>
+
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </section>
+</div>

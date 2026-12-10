@@ -1,0 +1,61 @@
+@model List<Pedido>
+@{
+    ViewData["Title"] = "Mis compras";
+    ViewData["Menu"] = "Compras";
+}
+
+<div class="perfil-layout">
+    <aside><partial name="_MenuPerfil" /></aside>
+
+    <section class="perfil-contenido">
+        <h2>Mis compras</h2>
+
+        @if (!Model.Any())
+        {
+            <div class="perfil-tarjeta">
+                <p class="mb-2">Todavía no tienes compras.</p>
+                <a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary">Ir a la tienda</a>
+            </div>
+        }
+
+        @foreach (Pedido pedido in Model)
+        {
+            <div class="perfil-tarjeta compra">
+                <div class="compra-cabecera">
+                    <div>
+                        <strong>Pedido #@pedido.Id</strong>
+                        <span class="text-muted">&middot; @pedido.Fecha.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <span class="badge bg-primary">@pedido.Estado</span>
+                </div>
+
+                <table class="table table-sm mb-2">
+                    <thead>
+                        <tr><th>Producto</th><th>Cant.</th><th class="text-end">Precio</th><th class="text-end">Subtotal</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (ItemCarrito item in pedido.Items)
+                        {
+                            <tr>
+                                <td>@item.Producto.Nombre</td>
+                                <td>@item.Cantidad</td>
+                                <td class="text-end">S/ @item.Producto.Precio.ToString("0.00")</td>
+                                <td class="text-end">S/ @item.Subtotal().ToString("0.00")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="compra-totales">
+                    @if (pedido.Descuento > 0)
+                    {
+                        <div>Subtotal: S/ @pedido.Subtotal().ToString("0.00")</div>
+                        <div class="text-success">Descuento de bienvenida: - S/ @pedido.Descuento.ToString("0.00")</div>
+                    }
+                    <div><strong>Total pagado: S/ @pedido.Total.ToString("0.00")</strong></div>
+                    <div class="text-muted small">@pedido.MedioPago &middot; @pedido.TipoEntrega</div>
+                </div>
+            </div>
+        }
+    </section>
+</div>

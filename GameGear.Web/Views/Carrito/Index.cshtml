@@ -1,0 +1,65 @@
+@model List<ItemCarrito>
+@{
+    ViewData["Title"] = "Carrito";
+
+    decimal subtotal = Model.Sum(i => i.Subtotal());
+    decimal descuento = (decimal)ViewBag.Descuento;
+    bool sinSesion = ViewBag.SinSesion == true;
+}
+
+<h2>Tu carrito</h2>
+
+@if (!Model.Any())
+{
+    <p>Tu carrito está vacío. <a asp-controller="Catalogo" asp-action="Index">Ir al catálogo</a></p>
+}
+else
+{
+    <table class="table bg-white">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (ItemCarrito item in Model)
+            {
+                <tr>
+                    <td>@item.Producto.Nombre</td>
+                    <td>@item.Cantidad</td>
+                    <td>S/ @item.Subtotal().ToString("0.00")</td>
+                    <td>
+                        <form method="post" asp-action="Eliminar">
+                            <input type="hidden" name="productoId" value="@item.Producto.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="carrito-resumen">
+        <div>Subtotal: S/ @subtotal.ToString("0.00")</div>
+
+        @if (descuento > 0)
+        {
+            <div class="text-success">Descuento de bienvenida (primera compra): - S/ @descuento.ToString("0.00")</div>
+        }
+
+        <h4>Total: S/ @((subtotal - descuento).ToString("0.00"))</h4>
+
+        @if (sinSesion)
+        {
+            <p class="text-muted small mb-2">
+                ¿Es tu primera compra? <a asp-controller="Cuenta" asp-action="Login">Inicia sesión</a> o
+                <a asp-controller="Cuenta" asp-action="Registro">crea tu cuenta</a> y obtén S/ 25 de descuento.
+            </p>
+        }
+    </div>
+
+    <a asp-controller="Pedidos" asp-action="Checkout" class="btn btn-success">Continuar compra</a>
+}

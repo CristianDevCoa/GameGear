@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Compra confirmada";
+}
+
+<div class="text-center">
+    <h2>¡Gracias por tu compra!</h2>
+    <p>Tu pedido #@ViewBag.PedidoId fue confirmado.</p>
+    <a asp-controller="Catalogo" asp-action="Index" class="btn btn-primary">Seguir comprando</a>
+</div>

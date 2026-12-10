@@ -1,0 +1,76 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Panel de administración";
+}
+
+<h2>Panel de administración</h2>
+
+<partial name="_Mensajes" />
+
+<div class="admin-resumen">
+    <div class="admin-tarjeta">
+        <span class="admin-numero">@ViewBag.TotalProductos</span>
+        <span>Productos registrados</span>
+    </div>
+    <div class="admin-tarjeta">
+        <span class="admin-numero">@ViewBag.ProductosActivos</span>
+        <span>Visibles en la tienda</span>
+    </div>
+    <div class="admin-tarjeta @(Model.Any() ? "admin-tarjeta-alerta" : "")">
+        <span class="admin-numero">@Model.Count</span>
+        <span>Con stock bajo</span>
+    </div>
+</div>
+
+<div class="mb-4">
+    <a asp-action="Productos" class="btn btn-primary">Gestionar productos</a>
+    <a asp-action="Crear" class="btn btn-outline-primary">Nuevo producto</a>
+</div>
+
+<h4>Reposición necesaria</h4>
+
+@if (!Model.Any())
+{
+    <p class="text-success">Todos los productos tienen stock suficiente.</p>
+}
+else
+{
+    <p class="text-muted">Productos cuyo stock llegó o bajó del mínimo configurado.</p>
+    <table class="table bg-white align-middle">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Stock actual</th>
+                <th>Mínimo</th>
+                <th>Agregar stock</th>
+                <th>Quitar stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Producto producto in Model)
+            {
+                <tr>
+                    <td>@producto.Nombre <small class="text-muted">@producto.Marca</small></td>
+                    <td><span class="badge bg-danger">@producto.Stock</span></td>
+                    <td>@producto.StockMinimo</td>
+                    <td>
+                        <form method="post" asp-action="AgregarStock" class="d-flex gap-1">
+                            <input type="hidden" name="productoId" value="@producto.Id" />
+                            <input type="hidden" name="volver" value="Index" />
+                            <input type="number" name="cantidad" min="1" class="form-control form-control-sm" style="width:90px" placeholder="Cantidad" required />
+                            <button type="submit" class="btn btn-sm btn-success">Agregar</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" asp-action="QuitarStock" class="d-flex gap-1">
+                            <input type="hidden" name="productoId" value="@producto.Id" />
+                            <input type="hidden" name="volver" value="Index" />
+                            <input type="number" name="cantidad" min="1" class="form-control form-control-sm" style="width:90px" placeholder="Cantidad" required />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

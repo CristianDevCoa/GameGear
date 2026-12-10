@@ -1,0 +1,143 @@
+@model Producto
+@{
+    ViewData["Title"] = Model.Nombre;
+
+    ResumenCalificacion resumen = (ResumenCalificacion)ViewBag.Resumen;
+    List<Calificacion> calificaciones = (List<Calificacion>)ViewBag.Calificaciones;
+    string estadoCalificar = ViewBag.EstadoCalificar;
+    Calificacion miCalificacion = (Calificacion)ViewBag.MiCalificacion;
+}
+
+<partial name="_Mensajes" />
+
+<div class="detalle-producto">
+    <div class="detalle-imagen">
+        @if (!string.IsNullOrWhiteSpace(Model.ImagenUrl))
+        {
+            <img src="@Model.ImagenUrl" alt="@Model.Nombre" class="producto-img-grande" />
+        }
+        else
+        {
+            <div class="sin-imagen sin-imagen-grande">Sin imagen</div>
+        }
+    </div>
+
+    <div class="detalle-info">
+        <p class="marca">@Model.Marca</p>
+        <h2>@Model.Nombre</h2>
+        <p class="categoria">@Model.Categoria</p>
+
+        @if (resumen.Total > 0)
+        {
+            <p class="estrellas">@Estrellas.Texto(resumen.Promedio) <small>@resumen.Promedio.ToString("0.0") de 5 (@resumen.Total calificaciones)</small></p>
+        }
+        else
+        {
+            <p class="sin-calificar">Aún sin calificaciones</p>
+        }
+
+        <p class="precio">S/ @Model.Precio.ToString("0.00")</p>
+
+        @if (Model.Stock == 0)
+        {
+            <p><span class="badge bg-secondary">Agotado</span></p>
+        }
+        else
+        {
+            <p>Stock disponible: @Model.Stock unidades</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+        {
+            <p>@Model.Descripcion</p>
+        }
+
+        @if (Model.Stock > 0)
+        {
+            <form method="post" asp-controller="Carrito" asp-action="Agregar">
+                <input type="hidden" name="productoId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label">Cantidad</label>
+                    <input type="number" name="cantidad" value="1" min="1" max="10" class="form-control" style="width:120px" />
+                    <small class="text-muted">Máximo 10 unidades por pedido.</small>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+            </form>
+        }
+
+        @if (Model.Atributos.Any())
+        {
+            <h5 class="mt-4">Ficha técnica</h5>
+            <table class="table table-sm ficha-tecnica">
+                <tbody>
+                    @foreach (AtributoProducto atributo in Model.Atributos)
+                    {
+                        <tr>
+                            <th>@atributo.Nombre</th>
+                            <td>@atributo.Valor</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<section class="calificaciones">
+    <h4>Calificaciones y comentarios</h4>
+
+    @if (estadoCalificar == "Cliente")
+    {
+        <form method="post" asp-controller="Calificaciones" asp-action="Calificar" class="form-calificar">
+            <input type="hidden" name="productoId" value="@Model.Id" />
+
+            <h6>@(miCalificacion != null ? "Actualizar mi calificación" : "Califica este producto")</h6>
+
+            <div class="mb-2">
+                <select name="puntaje" class="form-select" style="max-width:260px" required>
+                    <option value="">Elige las estrellas...</option>
+                    @for (int estrellas = 5; estrellas >= 1; estrellas--)
+                    {
+                        <option value="@estrellas" selected="@(miCalificacion != null && miCalificacion.Puntaje == estrellas)">@Estrellas.Texto(estrellas) (@estrellas)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-2">
+                <textarea name="comentario" class="form-control" rows="3" maxlength="500" placeholder="Cuéntanos tu experiencia (opcional)">@(miCalificacion != null ? miCalificacion.Comentario : "")</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">@(miCalificacion != null ? "Actualizar calificación" : "Enviar calificación")</button>
+        </form>
+    }
+    else if (estadoCalificar == "SinSesion")
+    {
+        <p class="text-muted"><a asp-controller="Cuenta" asp-action="Login">Inicia sesión</a> con una cuenta de cliente para calificar este producto.</p>
+    }
+    else
+    {
+        <p class="text-muted">Solo las cuentas de cliente pueden calificar productos.</p>
+    }
+
+    @if (!calificaciones.Any())
+    {
+        <p class="text-muted">Todavía nadie ha calificado este producto.</p>
+    }
+    else
+    {
+        @foreach (Calificacion calificacion in calificaciones)
+        {
+            <div class="calificacion-item">
+                <div>
+                    <span class="estrellas">@Estrellas.Texto(calificacion.Puntaje)</span>
+                    <strong>@calificacion.NombreUsuario</strong>
+                    <small class="text-muted">&middot; @calificacion.Fecha.ToString("dd/MM/yyyy")</small>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(calificacion.Comentario))
+                {
+                    <p class="mb-0">@calificacion.Comentario</p>
+                }
+            </div>
+        }
+    }
+</section>

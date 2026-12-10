@@ -1,0 +1,27 @@
+@{
+    bool invitado = ViewBag.FlyerInvitado == true;
+}
+
+<div class="flyer">
+    <div class="flyer-texto">
+        <span class="flyer-etiqueta">Bienvenido a GameGear</span>
+        <h2>Tu primera compra con <span class="flyer-resalte">S/ 25</span> de descuento</h2>
+        <p>Se descuenta automáticamente al finalizar tu compra. Un solo uso por cliente.</p>
+
+        @if (invitado)
+        {
+            <a asp-controller="Cuenta" asp-action="Registro" class="flyer-boton">Crear mi cuenta</a>
+        }
+        else
+        {
+            <a asp-controller="Catalogo" asp-action="Index" class="flyer-boton">¡Aprovecha tu descuento!</a>
+        }
+    </div>
+
+    <div class="flyer-cupon" aria-hidden="true">
+        <span class="flyer-moneda">S/</span>
+        <span class="flyer-monto">25</span>
+        <span class="flyer-off">de descuento</span>
+        <small>en tu 1.ª compra</small>
+    </div>
+</div>

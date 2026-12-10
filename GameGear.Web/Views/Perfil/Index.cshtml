@@ -1,0 +1,45 @@
+@model Usuario
+@{
+    ViewData["Title"] = "Perfil principal";
+    ViewData["Menu"] = "Perfil";
+
+    string Dato(string valor) => string.IsNullOrWhiteSpace(valor) ? "No registrado" : valor;
+}
+
+<div class="perfil-layout">
+    <aside><partial name="_MenuPerfil" /></aside>
+
+    <section class="perfil-contenido">
+        <h2>Perfil principal</h2>
+        <partial name="_Mensajes" />
+
+        <div class="perfil-tarjeta">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Datos personales</h5>
+                <a asp-action="Editar" class="btn btn-sm btn-primary">Editar datos</a>
+            </div>
+
+            <dl class="perfil-datos">
+                <dt>Nombre</dt><dd>@Dato(Model.Nombre)</dd>
+                <dt>Apellidos</dt><dd>@Dato(Model.Apellidos)</dd>
+                <dt>Correo</dt><dd>@Model.Email</dd>
+                <dt>DNI</dt><dd>@Dato(Model.Dni)</dd>
+                <dt>Teléfono</dt><dd>@Dato(Model.Telefono)</dd>
+                <dt>Fecha de nacimiento</dt><dd>@(Model.FechaNacimiento.HasValue ? Model.FechaNacimiento.Value.ToString("dd/MM/yyyy") : "No registrada")</dd>
+                <dt>Dirección</dt><dd>@Dato(Model.Direccion)</dd>
+                <dt>Ciudad</dt><dd>@Dato(Model.Ciudad)</dd>
+                <dt>Tipo de cuenta</dt><dd>@Model.Rol</dd>
+            </dl>
+        </div>
+
+        <div class="perfil-tarjeta">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-1">Seguridad</h5>
+                    <p class="text-muted mb-0">Contraseña: ••••••••</p>
+                </div>
+                <a asp-action="CambiarPassword" class="btn btn-sm btn-outline-primary">Cambiar contraseña</a>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Ayuda";
+}
+
+<h2>Centro de ayuda</h2>
+<p class="text-muted">Respuestas rápidas a las dudas más frecuentes.</p>
+
+<div class="accordion ayuda" id="ayuda">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">¿Cómo compro en GameGear?</button>
+        </h2>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#ayuda">
+            <div class="accordion-body">Elige tus productos, agrégalos al carrito, inicia sesión y presiona "Continuar compra". Después escoge cómo recibirlo y cómo pagar.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">¿Qué medios de pago aceptan?</button>
+        </h2>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#ayuda">
+            <div class="accordion-body">Tarjeta, Yape / Plin y pago contraentrega.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">¿Cómo recibo mi pedido?</button>
+        </h2>
+        <div id="a3" class="accordion-collapse collapse" data-bs-parent="#ayuda">
+            <div class="accordion-body">Puedes recogerlo en nuestra tienda física o pedir delivery dentro de Arequipa (el envío lo realiza una empresa de courier).</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">¿Cómo funciona el descuento de S/ 25?</button>
+        </h2>
+        <div id="a4" class="accordion-collapse collapse" data-bs-parent="#ayuda">
+            <div class="accordion-body">Es un descuento de bienvenida: se aplica automáticamente en tu primera compra, una sola vez por cliente. Puedes ver su estado en <a asp-controller="Perfil" asp-action="Cupones">Cupones</a>.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a5">¿Cómo califico un producto?</button>
+        </h2>
+        <div id="a5" class="accordion-collapse collapse" data-bs-parent="#ayuda">
+            <div class="accordion-body">Entra a la página del producto con tu cuenta de cliente y usa el apartado "Califica este producto": eliges de 1 a 5 estrellas y puedes dejar un comentario.</div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a6">¿Cómo cambio mis datos o mi contraseña?</button>
+        </h2>
+        <div id="a6" class="accordion-collapse collapse" data-bs-parent="#ayuda">
+            <div class="accordion-body">Desde tu <a asp-controller="Perfil" asp-action="Index">Perfil principal</a> puedes editar tus datos personales y cambiar tu contraseña.</div>
+        </div>
+    </div>
+</div>
+
+<div class="perfil-tarjeta mt-4">
+    <h5>¿Necesitas más ayuda?</h5>
+    <p class="mb-0">Escríbenos a <strong>soporte@gamegear.com</strong> y te responderemos lo antes posible.</p>
+</div>

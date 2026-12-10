@@ -1,0 +1,74 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Productos</h2>
+    <a asp-action="Crear" class="btn btn-primary">Nuevo producto</a>
+</div>
+
+<partial name="_Mensajes" />
+
+<div class="tabla-ancha">
+<table class="table bg-white align-middle">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock / mín.</th>
+            <th>Estado</th>
+            <th>Agregar stock</th>
+            <th>Quitar stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Producto producto in Model)
+        {
+            <tr class="@(producto.Activo && producto.TieneStockBajo() ? "table-warning" : "")">
+                <td>@producto.Id</td>
+                <td>@producto.Nombre <small class="text-muted d-block">@producto.Marca</small></td>
+                <td>@producto.Categoria</td>
+                <td>S/ @producto.Precio.ToString("0.00")</td>
+                <td>
+                    @producto.Stock / @producto.StockMinimo
+                    @if (producto.Activo && producto.TieneStockBajo())
+                    {
+                        <span class="badge bg-danger">Stock bajo</span>
+                    }
+                </td>
+                <td>
+                    @if (producto.Activo)
+                    {
+                        <span class="badge bg-success">Visible</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Oculto</span>
+                    }
+                </td>
+                <td>
+                    <form method="post" asp-action="AgregarStock" class="d-flex gap-1">
+                        <input type="hidden" name="productoId" value="@producto.Id" />
+                        <input type="hidden" name="volver" value="Productos" />
+                        <input type="number" name="cantidad" min="1" class="form-control form-control-sm" style="width:80px" placeholder="Cant." required />
+                        <button type="submit" class="btn btn-sm btn-success">Agregar</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" asp-action="QuitarStock" class="d-flex gap-1">
+                        <input type="hidden" name="productoId" value="@producto.Id" />
+                        <input type="hidden" name="volver" value="Productos" />
+                        <input type="number" name="cantidad" min="1" class="form-control form-control-sm" style="width:80px" placeholder="Cant." required />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
+                    </form>
+                </td>
+                <td><a asp-action="Editar" asp-route-id="@producto.Id" class="btn btn-sm btn-outline-primary">Editar</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

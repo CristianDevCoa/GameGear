@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Cupones";
+    ViewData["Menu"] = "Cupones";
+    bool disponible = ViewBag.CuponDisponible == true;
+}
+
+<div class="perfil-layout">
+    <aside><partial name="_MenuPerfil" /></aside>
+
+    <section class="perfil-contenido">
+        <h2>Cupones</h2>
+
+        <div class="cupon @(disponible ? "" : "cupon-usado")">
+            <div class="cupon-monto">
+                <span>S/</span> 25
+            </div>
+            <div class="cupon-detalle">
+                <h5>Cupón de bienvenida</h5>
+                <p class="mb-1">S/ 25 de descuento en tu primera compra.</p>
+                <small class="text-muted">Se aplica automáticamente al finalizar la compra. Un solo uso por cliente.</small>
+            </div>
+            <div class="cupon-estado">
+                @if (disponible)
+                {
+                    <span class="badge bg-success">Disponible</span>
+                    <a asp-controller="Catalogo" asp-action="Index" class="btn btn-sm btn-primary mt-2">Usar ahora</a>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Ya utilizado</span>
+                }
+            </div>
+        </div>
+
+        <p class="text-muted mt-3">Cuando haya nuevos cupones, los verás aquí.</p>
+    </section>
+</div>

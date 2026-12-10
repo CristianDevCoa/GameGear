@@ -1,0 +1,141 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Catálogo";
+
+    string categoriaActual = ViewBag.CategoriaActual;
+    string marcaActual = ViewBag.MarcaActual;
+    string busquedaActual = ViewBag.BusquedaActual;
+    List<string> categorias = (List<string>)ViewBag.Categorias;
+    List<string> marcas = (List<string>)ViewBag.Marcas;
+    SortedDictionary<string, List<string>> atributos = (SortedDictionary<string, List<string>>)ViewBag.Atributos;
+    HashSet<string> atributosSeleccionados = (HashSet<string>)ViewBag.AtributosSeleccionados;
+    Dictionary<int, ResumenCalificacion> resumenes = (Dictionary<int, ResumenCalificacion>)ViewBag.Resumenes;
+
+    // Las especificaciones técnicas se muestran abiertas solo si ya hay una categoría
+    // elegida o algún filtro aplicado; en "Todas" quedan recogidas para no alargar el panel.
+    bool abrirEspecificaciones = categoriaActual != null || atributosSeleccionados.Any();
+
+    // Al cambiar de categoría se limpian la marca y las especificaciones (dependen de la categoría)
+    string EnlaceCategoria(string categoria)
+    {
+        return Url.Action("Index", "Catalogo", new { categoria, busqueda = busquedaActual });
+    }
+
+    // El flyer solo aparece en la página principal del catálogo, sin filtros ni búsqueda
+    bool mostrarFlyer = ViewBag.MostrarFlyer == true
+                        && categoriaActual == null
+                        && marcaActual == null
+                        && string.IsNullOrWhiteSpace(busquedaActual)
+                        && !atributosSeleccionados.Any();
+}
+
+@if (mostrarFlyer)
+{
+    <partial name="_Flyer" />
+}
+
+<div class="catalogo-layout">
+    <aside class="filtros">
+        <h5>Categorías</h5>
+        <ul class="list-unstyled">
+            <li><a href="@EnlaceCategoria(null)" class="@(categoriaActual == null ? "activo" : "")">Todas</a></li>
+            @foreach (string categoria in categorias)
+            {
+                <li><a href="@EnlaceCategoria(categoria)" class="@(categoria == categoriaActual ? "activo" : "")">@categoria</a></li>
+            }
+        </ul>
+
+        @* Los combobox envían el formulario (GET) al cambiar de opción *@
+        <form method="get" asp-controller="Catalogo" asp-action="Index">
+            @if (categoriaActual != null)
+            {
+                <input type="hidden" name="categoria" value="@categoriaActual" />
+            }
+            @if (!string.IsNullOrWhiteSpace(busquedaActual))
+            {
+                <input type="hidden" name="busqueda" value="@busquedaActual" />
+            }
+
+            @if (marcas.Any())
+            {
+                <label class="filtro-etiqueta">Marca</label>
+                <select name="marca" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <option value="">Todas</option>
+                    @foreach (string marca in marcas)
+                    {
+                        <option value="@marca" selected="@(marca == marcaActual)">@marca</option>
+                    }
+                </select>
+            }
+
+            @if (atributos.Any())
+            {
+                <details class="filtro-especificaciones" open="@abrirEspecificaciones">
+                    <summary>Especificaciones técnicas</summary>
+
+                    @foreach (KeyValuePair<string, List<string>> atributo in atributos)
+                    {
+                        <label class="filtro-etiqueta">@atributo.Key</label>
+                        <select name="attr" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">Todos</option>
+                            @foreach (string valor in atributo.Value)
+                            {
+                                string opcion = atributo.Key + ":" + valor;
+                                <option value="@opcion" selected="@atributosSeleccionados.Contains(opcion)">@valor</option>
+                            }
+                        </select>
+                    }
+                </details>
+            }
+
+            <noscript><button type="submit" class="btn btn-sm btn-primary mt-2">Aplicar filtros</button></noscript>
+        </form>
+
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary mt-3">Limpiar filtros</a>
+    </aside>
+
+    <section class="productos-grid">
+        @if (!Model.Any())
+        {
+            <p>No se encontraron productos con esos filtros.</p>
+        }
+        @foreach (Producto producto in Model)
+        {
+            ResumenCalificacion resumen = resumenes.ContainsKey(producto.Id) ? resumenes[producto.Id] : null;
+
+            <div class="producto-card">
+                @if (!string.IsNullOrWhiteSpace(producto.ImagenUrl))
+                {
+                    <img src="@producto.ImagenUrl" alt="@producto.Nombre" class="producto-img" />
+                }
+                else
+                {
+                    <div class="sin-imagen">Sin imagen</div>
+                }
+                <p class="marca">@producto.Marca</p>
+                <h6>@producto.Nombre</h6>
+                <p class="categoria">@producto.Categoria</p>
+
+                @if (resumen != null)
+                {
+                    <p class="estrellas">@Estrellas.Texto(resumen.Promedio) <small>@resumen.Promedio.ToString("0.0") (@resumen.Total)</small></p>
+                }
+                else
+                {
+                    <p class="sin-calificar">Sin calificaciones</p>
+                }
+
+                <p class="precio">S/ @producto.Precio.ToString("0.00")</p>
+                @if (producto.Stock == 0)
+                {
+                    <p><span class="badge bg-secondary">Agotado</span></p>
+                }
+                else if (producto.TieneStockBajo())
+                {
+                    <p><span class="badge bg-warning text-dark">Últimas unidades</span></p>
+                }
+                <a asp-action="Detalle" asp-route-id="@producto.Id" class="btn btn-outline-primary btn-sm">Ver detalle</a>
+            </div>
+        }
+    </section>
+</div>

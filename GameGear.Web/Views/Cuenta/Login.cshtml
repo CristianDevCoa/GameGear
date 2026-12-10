@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="auth-container">
+    <h2>Iniciar sesión</h2>
+
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success">@TempData["Exito"]</div>
+    }
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Mensaje</div>
+    }
+
+    <form method="post" asp-action="Login">
+        <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input type="email" name="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+    </form>
+
+    <p class="mt-3">¿No tienes cuenta? <a asp-action="Registro">Regístrate aquí</a></p>
+    @* CUENTAS DE PRUEBA: borrar este bloque antes de publicar la tienda *@
+    <div class="text-muted small">
+        <p class="mb-1">Cuentas de prueba:</p>
+        <ul class="mb-0 ps-3">
+            <li>Administrador: alberth@gamegear.com / 123456</li>
+            <li>Cliente: cliente@gamegear.com / abcdef</li>
+        </ul>
+    </div>
+</div>

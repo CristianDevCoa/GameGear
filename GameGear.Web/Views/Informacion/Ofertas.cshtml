@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Ofertas";
+    bool mostrarFlyer = ViewBag.MostrarFlyer == true;
+}
+
+<h2>Ofertas</h2>
+
+@if (mostrarFlyer)
+{
+    <partial name="_Flyer" />
+}
+else
+{
+    <div class="perfil-tarjeta">
+        <p class="mb-1"><strong>Ya usaste tu descuento de bienvenida.</strong></p>
+        <p class="text-muted mb-0">Por ahora no hay otras ofertas activas. Cuando las haya, las verás aquí.</p>
+    </div>
+}
+
+<a asp-controller="Catalogo" asp-action="Index" class="btn btn-outline-primary mt-3">Ver todos los productos</a>

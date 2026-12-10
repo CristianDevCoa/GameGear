@@ -1,0 +1,96 @@
+@model ProductoFormulario
+@{
+    ViewData["Title"] = (string)ViewBag.Titulo;
+    string accion = ViewBag.Accion;
+    bool esNuevo = accion == "Crear";
+    List<string> categorias = (List<string>)ViewBag.Categorias;
+    List<string> marcas = (List<string>)ViewBag.Marcas;
+}
+
+<h2>@ViewBag.Titulo</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.Mensaje</div>
+}
+
+<form method="post" asp-action="@accion" class="formulario-producto">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row">
+        <div class="col-md-8 mb-3">
+            <label class="form-label">Nombre</label>
+            <input asp-for="Nombre" class="form-control" maxlength="150" required />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Marca</label>
+            <input asp-for="Marca" class="form-control" maxlength="50" list="lista-marcas" />
+            <datalist id="lista-marcas">
+                @foreach (string marca in marcas)
+                {
+                    <option value="@marca"></option>
+                }
+            </datalist>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Categoría</label>
+            <input asp-for="Categoria" class="form-control" maxlength="50" list="lista-categorias" required />
+            <datalist id="lista-categorias">
+                @foreach (string categoria in categorias)
+                {
+                    <option value="@categoria"></option>
+                }
+            </datalist>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Precio (S/)</label>
+            <input asp-for="Precio" class="form-control" placeholder="79.90" required />
+            <small class="text-muted">Usa punto decimal.</small>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Stock mínimo (alerta)</label>
+            <input asp-for="StockMinimo" class="form-control" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        @if (esNuevo)
+        {
+            <label class="form-label">Stock inicial</label>
+            <input asp-for="Stock" class="form-control" style="max-width:200px" />
+        }
+        else
+        {
+            <label class="form-label">Stock actual</label>
+            <p class="mb-0"><strong>@ViewBag.StockActual</strong> unidades
+                <small class="text-muted">&mdash; se cambia con "Agregar stock" / "Quitar stock" en la lista de productos.</small></p>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">URL de la imagen</label>
+        <input asp-for="ImagenUrl" class="form-control" placeholder="https://..." />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3" maxlength="1000"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ficha técnica</label>
+        <textarea asp-for="FichaTecnica" class="form-control" rows="6" placeholder="Frecuencia: 3200MHz&#10;Tipo: DDR4&#10;Iluminación RGB: Sí"></textarea>
+        <small class="text-muted">Una línea por dato, con el formato <code>Nombre: valor</code>. Estos datos también sirven como filtros en la tienda.</small>
+    </div>
+
+    <div class="form-check mb-4">
+        <input asp-for="Activo" class="form-check-input" />
+        <label class="form-check-label" asp-for="Activo">Visible en la tienda</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Productos" class="btn btn-outline-secondary">Cancelar</a>
+</form>

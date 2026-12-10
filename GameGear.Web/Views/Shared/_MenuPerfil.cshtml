@@ -1,0 +1,12 @@
+@{
+    string activo = ViewData["Menu"] as string;
+}
+
+<nav class="menu-perfil">
+    <h6>Mi cuenta</h6>
+    <a asp-controller="Perfil" asp-action="Index" class="@(activo == "Perfil" ? "activo" : "")">Perfil principal</a>
+    <a asp-controller="Perfil" asp-action="MisCompras" class="@(activo == "Compras" ? "activo" : "")">Mis compras</a>
+    <a asp-controller="Perfil" asp-action="Cupones" class="@(activo == "Cupones" ? "activo" : "")">Cupones</a>
+    <a asp-controller="Informacion" asp-action="Ofertas" class="@(activo == "Ofertas" ? "activo" : "")">Ofertas</a>
+    <a asp-controller="Informacion" asp-action="Ayuda" class="@(activo == "Ayuda" ? "activo" : "")">Ayuda</a>
+</nav>

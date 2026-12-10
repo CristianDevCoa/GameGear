@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div class="auth-container">
+    <h2>Crear cuenta</h2>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Mensaje</div>
+    }
+
+    <form method="post" asp-action="Registro">
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" value="@ViewBag.Nombre" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input type="email" name="email" class="form-control" value="@ViewBag.Email" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required />
+            <small class="text-muted">Mínimo 6 caracteres.</small>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Confirmar contraseña</label>
+            <input type="password" name="confirmarPassword" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+    </form>
+
+    <p class="mt-3">¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión</a></p>
+</div>
